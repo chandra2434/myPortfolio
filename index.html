@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  
+  <!-- Navigation Bar -->
+  <header>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1 class="glow">Hi</h1>
+      <h2> I'm <span>K.CHANDRASHEKAR REDDY</span></h2>
+      <h2 class="typing">Frontend Developer  and web developer</h2>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="about-container">
+      <img src="https://via.placeholder.com/200" alt="Profile" class="profile-pic"/>
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>
+          Passionate frontend developer with a love for creating 
+          visually appealing and interactive websites using modern 
+          technologies, animations, and responsive layouts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="skills" id="skills">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="skill">
+        <div class="circle" data-percent="90"></div>
+        <p>HTML</p>
+      </div>
+      <div class="skill">
+        <div class="circle" data-percent="85"></div>
+        <p>CSS</p>
+      </div>
+      <div class="skill">
+        <div class="circle" data-percent="75"></div>
+        <p>JavaScript</p>
+      </div>
+      <div class="skill">
+        <div class="circle" data-percent="70"></div>
+        <p>React</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="projects" id="projects">
+    <h2>Projects</h2>
+    <div class="projects-container">
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Project 1</h3>
+          </div>
+          <div class="card-back">
+            <p>Interactive project using React and animations.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Project 2</h3>
+          </div>
+          <div class="card-back">
+            <p>Modern UI/UX design with responsive layout.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Project 3 </h3>
+          </div>
+          <div class="card-back">
+            <p>modern data representer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required/>
+      <input type="email" placeholder="Your Email" required/>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <div class="socials">
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Your Name. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Cursor animation
+    const cursor = document.querySelector(".cursor");
+    document.addEventListener("mousemove", e => {
+      cursor.style.left = e.pageX + "px";
+      cursor.style.top = e.pageY + "px";
+    });
+
+    // Skills progress animation
+    const circles = document.querySelectorAll(".circle");
+    const animateSkills = () => {
+      circles.forEach(circle => {
+        const percent = circle.getAttribute("data-percent");
+        circle.style.background = `conic-gradient(#50fa7b ${percent * 3.6}deg, #222 0deg)`;
+      });
+    };
+    window.addEventListener("scroll", () => {
+      const skillsSection = document.querySelector(".skills");
+      const rect = skillsSection.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 100){
+        animateSkills();
+      }
+    });
+  </script>
+</body>
+</html>

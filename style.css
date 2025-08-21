@@ -1,0 +1,249 @@
+/* Navigation Bar */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #db2121;
+  box-shadow: 0 2px 8px rgba(176, 129, 129, 0.07);
+  z-index: 1000;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem 0;
+}
+nav a {
+  color: #50fa7b;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+nav a:hover {
+  background: #50fa7b;
+  color: #3fdb42;
+}
+body {
+  padding-top: 70px; /* Offset for fixed navbar */
+}
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #e8e8e8, #302b63, #0f0fe5);
+  scroll-behavior: smooth;
+}
+h1, h2, h3 {
+  font-family: "Roboto Mono", monospace;
+}
+section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #50fa7b;
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+body:active .cursor {
+  transform: translate(-50%, -50%) scale(0.8);
+  background: #bb86fc;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero-content {
+  text-align: center;
+}
+.hero .glow {
+  font-size: 3rem;
+  color: #50fa7b;
+  text-shadow: 0 0 5px #50fa7b, 0 0 20px #50fa7b, 0 0 40px #bb86fc;
+  animation: neon 2s infinite alternate;
+}
+@keyframes neon {
+  from { text-shadow: 0 0 5px #50fa7b, 0 0 20px #50fa7b; }
+  to { text-shadow: 0 0 20px #bb86fc, 0 0 40px #50fa7b; }
+}
+.typing {
+  font-size: 1.2rem;
+  margin-top: 15px;
+  animation: fadeIn 2s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* About */
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+.profile-pic {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 4px solid #50fa7b;
+  object-fit: cover;
+}
+.about-text {
+  max-width: 500px;
+}
+
+/* Skills */
+.skills-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(#d309cc 0deg, #cb0a0a 360deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  position: relative;
+}
+.circle::after {
+  content: "";
+  width: 90px;
+  height: 90px;
+  background: #0de1da;
+  border-radius: 50%;
+  position: absolute;
+}
+
+/* Projects */
+.projects-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.card {
+  width: 250px;
+  height: 180px;
+  perspective: 1000px;
+}
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  background: rgba(76, 212, 17, 0.1);
+  backdrop-filter: blur(10px);
+}
+.card-back {  
+  transform: rotateY(180deg);
+}
+
+/* Contact */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 400px;
+  margin: auto;
+}
+.contact-form input, .contact-form textarea {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+}
+.contact-form button {
+  background: #090de8;
+  color: #06eb25;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+.contact-form button:hover {
+  transform: scale(1.05);
+  background: #bb86fc;
+  color: #fff;
+}
+.socials {
+  margin-top: 20px;
+}
+.socials a {
+  margin: 0 10px;
+  color: #50fa7b;
+  font-size: 1.5rem;
+  transition: color 0.3s;
+}
+.socials a:hover {
+  color: #bb86fc;
+}
+
+/* Footer */
+footer {
+  padding: 20px;
+  text-align: center;
+  background: #dff30b;
+  margin-top: 50px;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .projects-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
